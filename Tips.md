@@ -28,7 +28,7 @@ viewを作成したら、それらのデータを送る送信先を記述しな�
   params.require(:post).permit(:title,:body)
  end`
 
-> ストロングパラメーターを記述したら、createアクションを追加していく。
+> 5.ストロングパラメーターを記述したら、createアクションを追加していく。
 `def create 
  post = Post.new(post_params)
  post.save
