@@ -14,16 +14,16 @@
 > `get 'posts/:id/edit' => 'posts#edit', as: 'edit_post'`
 as 以下で名前付きroutesで簡略化
 
-* 2. ControllerからViewへ編集済みデータを渡す
+### 2. ControllerからViewへ編集済みデータを渡す
 > `def edit
     @post = Post.find(params[:id]
  end`
 
-* 3. Viewを作成、編集
+### 3. Viewを作成、編集
 > `<%= form_for(@post)do |f| %>`
 でform_forを利用すると、インスタンス変数を利用するだけで、モデルの値を入れてくれる
 
-* 4.編集内容をデータベースへ保存する
+### 4.編集内容をデータベースへ保存する
 > _controllerを開いて、その中に、updateアクションを追加する
 その後、ルーティングを開いて、
  `patch 'post/:id' => 'posts#update',as: 'update_post'`
@@ -31,11 +31,11 @@ as 以下で名前付きroutesで簡略化
 それを as　で後述し、update_postへと名前付きroutesへと変更。
 その後、controllerをまた開いて、さっきのupdateの続き。
 
-`def update 
-  @post = Post.find(params[:id])
-  post.update(post_params)
-  redirect_to post_path(post.id)
-end`
+> `def update 
+ 　　 @post = Post.find(params[:id])
+  　　post.update(post_params)
+ 　　 redirect_to post_path(post.id)
+　　end`
 
 この説明は、まずpostしてあるツイートの詳細を持ってきて、2行目でupdateする、カッコのなかは、post_params これはここには記述していないが、フォームを作成した時（createメソッドを使用時）に定義したストロングパラメーターだ。
 
@@ -52,7 +52,11 @@ end`
 これを書いた後は、それらの内容を編集、作成等を行う際には、メソッドの引数として記述する、そんな感じだ。
 ***
 
+その後の　redirect_to は次の画面がどこにいくかを示しています。ここでは、post_path(:id)と　名前付きroutesで示したpostに（:id）と今開いているツイートのIDを引っ張ってきてる。
 
+### 5.ツイートの詳細ページに編集ボタンを追加
+> `<%= link_to"編集",edit_post_path(@post.id)%>`
+これで完成。
 
 
 
