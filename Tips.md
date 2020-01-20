@@ -3,11 +3,67 @@
 * ２　コントローラーにアクションを追加
 * ３　ビューを追加
 
-## 削除機能追加のプロセス
-* １　ルーティングの追加
-* ２　ビューに追加（削除ボタンetc..）
-* ３　コントローラーにdestroyアクションを追加
-* ４　削除後のビューを作成
+## 投稿機能の追加
+### 1.controllerの作成
+> `docker-compose run web rails g controller posts new`
+フォームというのを作成していくのだが、form_forにはモデルが必要になってくる。だから、Postモデルに紐づいたインスタンス変数を記述する。インスタンス変数とは、簡単にいうとデータを入れる入れ物（変数）。それを、作成したcontrollerに記述していく。
+`def new 
+  @post = Post.new
+  end`
+Post.newで空のモデルができた。これを@postに格納してViewに投げる。
+
+### 2.Viewの作成、編集
+> `　<%= form_for(@post)do |f|%>`
+viewを作成したら、それらのデータを送る送信先を記述しなければいけない。
+
+### 3.ルーティングの編集
+> `POST 'posts' => 'posts#create'`
+とルーティングの追加。posts_controllerの中のcreateアクションにアクセスするという記述だ。
+次に、controllerの記述をしていく。
+
+### 4.controllerの編集
+> まず、ストロングパラメーターの記述を行う（説明は後ほど）
+`private
+ def post_params
+  params.require(:post).permit(:title,:body)
+ end`
+
+> ストロングパラメーターを記述したら、createアクションを追加していく。
+`def create 
+ post = Post.new(post_params)
+ post.save
+ redirect_to '/top'
+ end`
+まず、ストロングパラメーターで値を持ってきて、それを引数としてPost.new。その値をpostに代入して、それを、saveメソッドでDBに保存。
+redirect_to で次の遷移を決めて、完了です。
+
+      `
+
+## 閲覧画面の作成
+### 1.ルーティングの編集
+> `get 'posts' => 'posts#index`
+
+### 2.controllerへのアクションの追加
+> `def index
+>      @post = Post.all
+>  end`
+
+### 3.View作成
+
+### 4.ツイートの詳細へ
+> １　ルーティングの編集
+　`get 'post/:id' => 'post#show',as: 'post'`
+　ツイートの詳細ページへの遷移は今後post_path(:id)となる。
+> 2 controllerへのアクションの追加
+　`def show 
+     @tweet = Post.find(params[:id])
+   end`
+> 3 Viewを作成
+　`<P><%=@post.titel%></p>`
+　と記述する。
+> 4 一覧ページのViewに編集ページへの遷移を記述する
+　
+
 
 ## 編集機能の追加（詳細）
 ### 1. ルーティングの編集
