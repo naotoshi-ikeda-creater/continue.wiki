@@ -31,7 +31,7 @@ as 以下で名前付きroutesで簡略化
 それを as　で後述し、update_postへと名前付きroutesへと変更。
 その後、controllerをまた開いて、さっきのupdateの続き。
 
-> __　`def update 
+> `def update 
  　　 @post = Post.find(params[:id])
   　　post.update(post_params)
  　　 redirect_to post_path(post.id)
