@@ -10,21 +10,21 @@
 * ４　削除後のビューを作成
 
 ## 編集機能の追加（詳細）
-* 1. ルーティングの編集
-`get 'posts/:id/edit' => 'posts#edit', as: 'edit_post'`
+### 1. ルーティングの編集
+> `get 'posts/:id/edit' => 'posts#edit', as: 'edit_post'`
 as 以下で名前付きroutesで簡略化
 
 * 2. ControllerからViewへ編集済みデータを渡す
-`def edit
+> `def edit
     @post = Post.find(params[:id]
  end`
 
 * 3. Viewを作成、編集
-`<%= form_for(@post)do |f| %>`
+> `<%= form_for(@post)do |f| %>`
 でform_forを利用すると、インスタンス変数を利用するだけで、モデルの値を入れてくれる
 
 * 4.編集内容をデータベースへ保存する
-controllerを開いて、その中に、updateアクションを追加する
+> _controllerを開いて、その中に、updateアクションを追加する
 その後、ルーティングを開いて、
  `patch 'post/:id' => 'posts#update',as: 'update_post'`
 更新の時は、patchを使用する。url編集後なので、postしたツイートの詳細ページ、そして、posts_controllerのなかにあるupdateアクションへ。
@@ -51,6 +51,8 @@ end`
  このような感じである。一つ目のカッコ内はモデル名、二つ目のカッコ内には、カラム名を記述する。
 これを書いた後は、それらの内容を編集、作成等を行う際には、メソッドの引数として記述する、そんな感じだ。
 ***
+
+
 
 
 
