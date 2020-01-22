@@ -114,5 +114,19 @@ end`
 > `<%= link_to"編集",edit_post_path(@post.id)%>`
 これで完成。
 
+## 削除機能の追加
+### 1.ルーティングの追加
+> `delete 'posts/:id' => 'posts#destroy, as: destroy_post'`
+### 2.controllerにアクションを追加
+> `def destroy 
+   end`
+### 3.deleteをviewに追加
+> `<%=link_to'削除',destroy_post_path（@post.id）, method: :delete, data-confirm => '本当に削除しますか？' %>`
+この説明をしていく。link_toの後に表示させたい文字を示し、その次にURL。これは、ルーティングで決めたdestroy_postに_pathをつけ、特定させている。その後にメソッドを示す。data-confirmで確認画面を表示させている。
+### 4.controllerに戻り、削除ボタンを押したら、DBから消えるように設定する。
+>`def destroy 
+   post = Post.find(params[:id])
+   post.destroy
+   redirect_to post_path`　　これで完成
 
 
